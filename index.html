@@ -15,49 +15,256 @@
             --muted: #4a4a4a;
             --border: #dfe4e8;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background: var(--bg); color: var(--text); line-height: 1.6; }
-        header { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 22px 16px; text-align: center; }
-        header h1 { font-size: 1.55rem; margin-bottom: 4px; }
-        header p { font-size: 0.92rem; opacity: 0.92; }
 
-        .main-nav { display: flex; justify-content: center; gap: 10px; background: #fff; padding: 10px 16px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
-        .main-btn { padding: 10px 20px; border: 1px solid var(--primary); border-radius: 8px; background: #fff; color: var(--primary-dark); font-weight: 700; cursor: pointer; font-size: 0.95rem; }
-        .main-btn.active { background: var(--primary); color: #fff; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-        .sub-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; background: #f9fbfa; padding: 10px 14px; border-bottom: 1px solid var(--border); }
-        .sub-nav.hidden { display: none; }
-        .sub-btn { padding: 7px 12px; border: 1px solid var(--border); border-radius: 20px; background: #fff; color: var(--muted); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
-        .sub-btn.active { background: var(--secondary); color: var(--primary-dark); border-color: var(--primary); }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
 
-        .container { max-width: 1140px; margin: 20px auto; padding: 0 16px 40px; }
-        .panel { display: none; }
-        .panel.active { display: block; }
-        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
-        h2 { color: var(--primary-dark); font-size: 1.22rem; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--secondary); }
-        ul { padding-left: 20px; margin-bottom: 10px; }
-        li { margin-bottom: 6px; }
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: #ffffff;
+            padding: 22px 16px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
 
-        .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; }
-        .low { background: #e3f2fd; color: #1565c0; }
-        .mid { background: #fff3e0; color: #e65100; }
-        .high { background: #ffebee; color: #c62828; }
-        .grp { background: #ede7f6; color: #4527a0; margin-top: 4px; }
+        header h1 {
+            font-size: 1.55rem;
+            margin-bottom: 4px;
+        }
 
-        .table-wrap { overflow-x: auto; margin-top: 10px; }
-        table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 0.88rem; }
-        th, td { padding: 11px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-        th { background: var(--secondary); color: var(--primary-dark); font-weight: 700; }
-        .desc { color: var(--muted); font-size: 0.85rem; }
-        .dose { background: #f1f8e9; border: 1px solid #c5e1a5; color: var(--primary-dark); padding: 3px 7px; border-radius: 6px; font-weight: 600; display: inline-block; white-space: nowrap; }
-        .note { background: #fff8e1; border-left: 4px solid #f57c00; padding: 12px 14px; border-radius: 6px; margin-top: 12px; font-size: 0.9rem; }
-        footer { text-align: center; padding: 16px; background: #fff; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+        header p {
+            font-size: 0.92rem;
+            opacity: 0.92;
+        }
+
+        .main-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            background: #ffffff;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            flex-wrap: wrap;
+        }
+
+        .main-btn {
+            padding: 10px 22px;
+            border: 1.5px solid var(--primary);
+            border-radius: 8px;
+            background: #ffffff;
+            color: var(--primary-dark);
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .main-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .sub-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 7px;
+            background: #f9fbfa;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sub-nav.hidden {
+            display: none;
+        }
+
+        .sub-btn {
+            padding: 7px 13px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: #ffffff;
+            color: var(--muted);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sub-btn.active {
+            background: var(--secondary);
+            color: var(--primary-dark);
+            border-color: var(--primary);
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: 20px auto;
+            padding: 0 16px 40px;
+        }
+
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            font-size: 1.22rem;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        h3 {
+            color: var(--primary);
+            font-size: 1.05rem;
+            margin: 14px 0 8px;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        li {
+            margin-bottom: 7px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .low {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .mid {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .high {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .grp {
+            background: #ede7f6;
+            color: #4527a0;
+            margin-top: 4px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 860px;
+            font-size: 0.88rem;
+        }
+
+        th, td {
+            padding: 11px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--secondary);
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        tr:hover {
+            background: #fafafa;
+        }
+
+        .desc {
+            color: var(--muted);
+            font-size: 0.85rem;
+            line-height: 1.45;
+        }
+
+        .dose {
+            background: #f1f8e9;
+            border: 1px solid #c5e1a5;
+            color: var(--primary-dark);
+            padding: 3px 7px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .note {
+            background: #fff8e1;
+            border-left: 4px solid #f57c00;
+            padding: 12px 14px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+
+        .tip {
+            background: var(--secondary);
+            border-left: 4px solid var(--primary);
+            padding: 12px 14px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 16px;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
     </style>
 </head>
 <body>
+
 <header>
     <h1>🍅 టమాటా పంట రక్షణ గైడ్</h1>
-    <p>Pesticides (Sub-Tabs) & Fungicides — 25L ట్యాంక్ డోసేజ్ & ఎకరా అంచనా ఖర్చు</p>
+    <p>Pesticides (Sub-Tabs) & Fungicides — 25L ట్యాంక్ డోసేజ్ & ఎకరా అంచనా ఖర్చు (Low నుండి High Cost)</p>
 </header>
 
 <div class="main-nav">
@@ -76,149 +283,510 @@
 </div>
 
 <div class="container">
+
+    <!-- MAIN SECTION 1: PESTICIDES -->
     <div id="section-pesticides" class="panel active">
+
+        <!-- SUB-TAB 1: OVERVIEW -->
         <div id="pest-overview" class="card pest-subpanel">
-            <h2>పురుగు రకాలు & పనిచేసే విధానం</h2>
+            <h2>పురుగు రకాన్ని బట్టి మందుల విభజన (Target Pests)</h2>
             <ul>
-                <li><strong>రసం పీల్చే పురుగులు (Sucking Pests):</strong> తెల్లదోమ, తామర పురుగులు, పేనుబంక, పచ్చదోమ.</li>
-                <li><strong>కాయతొలుచు & ఆకుతొలుచు పురుగులు:</strong> పచ్చపురుగు, లద్దెపురుగు, <em>Tuta absoluta</em> (Leaf Miner).</li>
-                <li><strong>నల్లి మందులు (Miticides):</strong> ఎర్ర నల్లి, పసుపు నల్లి.</li>
-                <li><strong>నులిపురుగుల మందులు (Nematicides):</strong> వేరు బుడిపెలు చేసే మట్టి నులిపురుగులు (డ్రిప్/డ్రెంచింగ్).</li>
+                <li><strong>1. రసం పీల్చే పురుగులు (Sucking Pests):</strong> తెల్లదోమ (Whitefly), తామర పురుగులు (Thrips), పేనుబంక (Aphids), పచ్చదోమ (Jassids). ఇవి ఆకుముడత వైరస్‌ను వ్యాపింపజేస్తాయి.</li>
+                <li><strong>2. కాయతొలుచు & ఆకుతినే పురుగులు (Fruit Borer / Larvicides):</strong> కాయలకు రంధ్రాలు చేసే పచ్చపురుగు (Helicoverpa), పొగాకు లద్దెపురుగు (Spodoptera).</li>
+                <li><strong>3. ఆకుతొలుచు పురుగులు (Leaf Miner / Tuta absoluta):</strong> ఆకు పైపొర, కింది పొర మధ్యలో పాము లాంటి చారలు చేసే పురుగు. వీటికి <em>Translaminar</em> మందులు అవసరం.</li>
+                <li><strong>4. నల్లి మందులు (Miticides / Acaricides):</strong> ఎర్ర నల్లి, పసుపు నల్లి. సాధారణ పురుగుమందులు వీటిపై పూర్తిగా పనిచేయవు.</li>
+                <li><strong>5. నులిపురుగుల మందులు (Nematicides):</strong> వేర్లకు బుడిపెలు కలిగించే మట్టిలోని నులిపురుగులు (డ్రిప్ ద్వారా లేదా డ్రెంచింగ్ ద్వారా వేరు మండలానికి ఇస్తారు).</li>
             </ul>
-            <p class="desc"><strong>Action Types:</strong> Contact (స్పర్శ), Systemic (అంతర్వాహిక), Translaminar (ఆకు పొరలోకి చొచ్చుకుపోయేది).</p>
+
+            <h3>మందు పనిచేసే విధానం (Mode of Action)</h3>
+            <ul>
+                <li><strong>Contact (స్పర్శ ద్వారా):</strong> మందు నేరుగా పురుగు శరీరంపై పడినప్పుడే చనిపోతుంది.</li>
+                <li><strong>Systemic (అంతర్వాహిక):</strong> మొక్క రసంలో కలిసి, ఆ రసం పీల్చిన పురుగులను చంపుతుంది.</li>
+                <li><strong>Translaminar:</strong> ఆకు పైభాగంలో కొడితే అడుగు భాగానికి చొచ్చుకుపోయి అక్కడ దాక్కున్న పురుగులను చంపుతుంది.</li>
+            </ul>
         </div>
 
+        <!-- SUB-TAB 2: SUCKING NEW GEN -->
         <div id="pest-sucking-new" class="card pest-subpanel" style="display:none;">
-            <h2>🚀 Sucking Pests — New Generation (Low to High)</h2>
+            <h2>🚀 రసం పీల్చే పురుగులు — న్యూ జనరేషన్ (Low నుండి High Cost)</h2>
+            <p class="desc">మొండి తెల్లదోమ, తామర పురుగులు మరియు ఆకుముడత వైరస్ నియంత్రణకు లేటెస్ట్ టెక్నికల్స్ & వాటి పనితీరు:</p>
             <div class="table-wrap">
                 <table>
-                    <thead><tr><th>స్థాయి</th><th>బ్రాండ్ & టెక్నికల్</th><th>పనితీరు వివరణ</th><th>25L ట్యాంక్ డోస్</th><th>ఎకరా ఖర్చు</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>స్థాయి</th>
+                            <th>బ్రాండ్ & టెక్నికల్</th>
+                            <th>పనితీరు & ప్రత్యేకత (Description)</th>
+                            <th>25L ట్యాంక్ డోస్</th>
+                            <th>ఎకరా ఖర్చు</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><td><span class="badge low">Low</span></td><td><strong>UPL Ulala / Hana</strong><br>Flonicamid 50% WG<br><span class="badge grp">Group 29</span></td><td class="desc">తెల్లదోమ, పేనుబంక రసం పీల్చడం త్వరగా ఆపేస్తుంది.</td><td><span class="dose">10 గ్రా</span></td><td>₹750 – ₹900</td></tr>
-                        <tr><td><span class="badge low">Low</span></td><td><strong>PI Keefun</strong><br>Tolfenpyrad 15% EC<br><span class="badge grp">Group 21A</span></td><td class="desc">తామర పురుగులు, పేనుబంకపై వేగంగా పనిచేస్తుంది.</td><td><span class="dose">50 ml</span></td><td>₹850 – ₹1,000</td></tr>
-                        <tr><td><span class="badge mid">Mid</span></td><td><strong>Bayer Sivanto Prime</strong><br>Flupyradifurone 17.09% SL<br><span class="badge grp">Group 4D</span></td><td class="desc">కొద్ది నిమిషాల్లోనే రసం పీల్చడం ఆపి వైరస్ ముప్పు తగ్గిస్తుంది.</td><td><span class="dose">50 ml</span></td><td>₹1,200 – ₹1,400</td></tr>
-                        <tr><td><span class="badge mid">Mid</span></td><td><strong>Sumi-Prempt</strong><br>Pyriproxyfen + Diafenthiuron</td><td class="desc">తెల్లదోమ గుడ్లు, పిల్లలు, పెద్ద పురుగులు మరియు నల్లిని అరికడుతుంది.</td><td><span class="dose">50 ml</span></td><td>₹1,200 – ₹1,400</td></tr>
-                        <tr><td><span class="badge high">High</span></td><td><strong>BASF Efficon</strong><br>Dimpropyridaz 120 g/L SL<br><span class="badge grp">Group 36</span></td><td class="desc">తెల్లదోమ ఎగరకుండా, ఆకుపై వాలకుండా అడ్డుకుంటుంది.</td><td><span class="dose">35 – 45 ml</span></td><td>₹1,550 – ₹2,000</td></tr>
-                        <tr><td><span class="badge high">High</span></td><td><strong>BASF Sefina</strong><br>Afidopyropen 50 g/L DC<br><span class="badge grp">Group 9D</span></td><td class="desc">ఇంద్రియాలను దెబ్బతీసి రసం పీల్చకుండా ఆపేస్తుంది.</td><td><span class="dose">50 ml</span></td><td>₹1,800 – ₹1,900</td></tr>
-                        <tr><td><span class="badge high">High</span></td><td><strong>Bayer Movento</strong><br>Spirotetramat 15.31% OD<br><span class="badge grp">Group 23</span></td><td class="desc">Two-way systemic: పైకి, కిందికి ప్రవహించి దాక్కున్న పురుగులను చంపుతుంది.</td><td><span class="dose">30 – 35 ml</span></td><td>₹1,700 – ₹2,000</td></tr>
-                        <tr><td><span class="badge high">High</span></td><td><strong>Syngenta Simodis</strong><br>Isocycloseram 9.2% DC<br><span class="badge grp">Group 30</span></td><td class="desc">మొండి తామర పురుగులు, నల్లి మరియు లీఫ్ మైనర్‌పై పనిచేస్తుంది.</td><td><span class="dose">35 – 40 ml</span></td><td>₹2,100 – ₹2,500</td></tr>
-                        <tr><td><span class="badge high">High</span></td><td><strong>FMC Benevia</strong><br>Cyantraniliprole 10.26% OD<br><span class="badge grp">Group 28</span></td><td class="desc">తెల్లదోమ, తామర పురుగులతో పాటు ఆకు/కాయతొలుచు పురుగులనూ కవర్ చేస్తుంది.</td><td><span class="dose">45 ml</span></td><td>₹2,200 – ₹2,400</td></tr>
+                        <tr>
+                            <td><span class="badge low">Low-End</span></td>
+                            <td><strong>UPL Ulala / Hana</strong><br>Flonicamid 50% WG<br><span class="badge grp">IRAC Group 29</span></td>
+                            <td class="desc">మందు పడిన వెంటనే తెల్లదోమ, పేనుబంక, పచ్చదోమ రసం పీల్చడం ఆపేస్తాయి. ట్రాన్స్‌లామినార్ గుణం వల్ల ఆకు కింది పురుగులు కూడా చనిపోతాయి.</td>
+                            <td><span class="dose">10 గ్రాములు</span></td>
+                            <td>₹750 – ₹900</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge low">Low-End</span></td>
+                            <td><strong>PI Keefun</strong><br>Tolfenpyrad 15% EC<br><span class="badge grp">IRAC Group 21A</span></td>
+                            <td class="desc">తామర పురుగులు (Thrips), పేనుబంకను వేగంగా అరికడుతుంది. పురుగుల శ్వాస, శక్తి వ్యవస్థను ఆపేస్తుంది; కొంతవరకు ఫంగల్ తెగుళ్లను కూడా నిరోధిస్తుంది.</td>
+                            <td><span class="dose">50 ml</span></td>
+                            <td>₹850 – ₹1,000</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge mid">Mid-Range</span></td>
+                            <td><strong>Bayer Sivanto Prime</strong><br>Flupyradifurone 17.09% SL<br><span class="badge grp">IRAC Group 4D</span></td>
+                            <td class="desc">పిచికారీ చేసిన 15–30 నిమిషాల్లోనే తెల్లదోమ, పేనుబంక రసం పీల్చడం ఆపేస్తాయి. చిన్న మొక్కలకు వైరస్ రాకుండా కాపాడుతుంది, తేనెటీగలకు సురక్షితం.</td>
+                            <td><span class="dose">50 ml</span></td>
+                            <td>₹1,200 – ₹1,400</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge mid">Mid-Range</span></td>
+                            <td><strong>Sumi-Prempt</strong><br>Pyriproxyfen 5% + Diafenthiuron 25% SE</td>
+                            <td class="desc">డ్యూయల్ యాక్షన్ మందు: పెద్ద తెల్లదోమను, నల్లిని చంపడంతో పాటు తెల్లదోమ గుడ్లు పొదగకుండా, పిల్లలు ఎదగకుండా పూర్తిగా ఆపేస్తుంది.</td>
+                            <td><span class="dose">50 ml</span></td>
+                            <td>₹1,200 – ₹1,400</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High-End</span></td>
+                            <td><strong>BASF Efficon</strong><br>Dimpropyridaz 120 g/L SL<br><span class="badge grp">IRAC Group 36</span></td>
+                            <td class="desc">పురుగుల ఇంద్రియాలను బ్లాక్ చేసి, కొన్ని గంటల్లోనే తెల్లదోమ ఎగరకుండా, ఆకుపై వాలకుండా చేస్తుంది. ఆకుముడత వైరస్ వ్యాప్తిని వెంటనే అరికడుతుంది.</td>
+                            <td><span class="dose">35 – 45 ml</span></td>
+                            <td>₹1,550 – ₹2,000</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High-End</span></td>
+                            <td><strong>BASF Sefina</strong><br>Afidopyropen 50 g/L DC<br><span class="badge grp">IRAC Group 9D</span></td>
+                            <td class="desc">తెల్లదోమ, పచ్చదోమ వినికిడి మరియు సమతుల్య ఇంద్రియాలపై దాడి చేసి దిక్కుతోచని స్థితిలోకి నెట్టి రసం పీల్చకుండా ఆపేస్తుంది.</td>
+                            <td><span class="dose">50 ml</span></td>
+                            <td>₹1,800 – ₹1,900</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High-End</span></td>
+                            <td><strong>Bayer Movento</strong><br>Spirotetramat 15.31% OD<br><span class="badge grp">IRAC Group 23</span></td>
+                            <td class="desc">"Two-way Systemic" మందు: ఆకులపై కొడితే పైకి కొత్త చిగుళ్లకు, కిందికి వేర్ల వరకు ప్రవహించి ఆకు ముడతల్లో దాక్కున్న పేనుబంక, తెల్లదోమ పిల్లలను చంపుతుంది.</td>
+                            <td><span class="dose">30 – 35 ml</span></td>
+                            <td>₹1,700 – ₹2,000</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High-End</span></td>
+                            <td><strong>Syngenta Simodis</strong><br>Isocycloseram 9.2% DC<br><span class="badge grp">IRAC Group 30</span></td>
+                            <td class="desc">పాత మందులకు లొంగని మొండి తామర పురుగులు (Resistant Thrips), ఎర్ర నల్లి మరియు ఆకుతొలుచు పురుగును 24 గంటల్లో అరికడుతుంది.</td>
+                            <td><span class="dose">35 – 40 ml</span></td>
+                            <td>₹2,100 – ₹2,500</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High-End</span></td>
+                            <td><strong>FMC Benevia</strong><br>Cyantraniliprole 10.26% OD<br><span class="badge grp">IRAC Group 28</span></td>
+                            <td class="desc">ఆల్-రౌండర్ మందు: రసం పీల్చే తెల్లదోమ, తామర పురుగులతో పాటు ఆకుతొలుచు పురుగు (Leaf Miner) మరియు కాయతొలుచు పురుగులనూ కవర్ చేస్తుంది.</td>
+                            <td><span class="dose">45 ml</span></td>
+                            <td>₹2,200 – ₹2,400</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
+            <div class="tip">
+                <strong>🔄 రొటేషన్ పద్ధతి:</strong> ఒకే IRAC గ్రూప్ మందును వరుసగా రెండుసార్లు కొట్టకండి. ఉదాహరణకు Sivanto Prime (4D) తర్వాత Simodis (30) లేదా Efficon (36) మార్చి కొట్టాలి.
+            </div>
         </div>
 
+        <!-- SUB-TAB 3: SUCKING OLD GEN -->
         <div id="pest-sucking-old" class="card pest-subpanel" style="display:none;">
-            <h2>💰 Sucking Pests — Old Generation (Low to High)</h2>
+            <h2>💰 రసం పీల్చే పురుగులు — ఓల్డ్ జనరేషన్ (Low నుండి High Cost)</h2>
+            <p class="desc">తక్కువ ఖర్చు బేసిక్ మందుల నుండి ఎక్కువ ఖర్చు & నల్లి/తెల్లదోమపై పనిచేసే High-tier మందుల వరకు వివరాలు:</p>
             <div class="table-wrap">
                 <table>
-                    <thead><tr><th>స్థాయి</th><th>టెక్నికల్ & బ్రాండ్స్</th><th>పనితీరు వివరణ</th><th>25L ట్యాంక్ డోస్</th><th>ఎకరా ఖర్చు</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>స్థాయి</th>
+                            <th>టెక్నికల్ & బ్రాండ్స్</th>
+                            <th>పనితీరు & ప్రత్యేకత (Description)</th>
+                            <th>25L ట్యాంక్ డోస్</th>
+                            <th>ఎకరా ఖర్చు</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><td><span class="badge low">Very Low</span></td><td><strong>Acetamiprid 20% SP</strong> (Pride / Sharp)</td><td class="desc">తెల్లదోమ, పేనుబంకకు తక్కువ ఖర్చు సిస్టమిక్ పొడి మందు.</td><td><span class="dose">15 – 20 గ్రా</span></td><td>₹150 – ₹200</td></tr>
-                        <tr><td><span class="badge low">Very Low</span></td><td><strong>Imidacloprid 17.8% SL</strong> (Confidor / Tatamida)</td><td class="desc">పేనుబంక, పచ్చదోమ నియంత్రణకు ప్రాథమిక సిస్టమిక్ మందు.</td><td><span class="dose">12 – 15 ml</span></td><td>₹150 – ₹250</td></tr>
-                        <tr><td><span class="badge low">Low</span></td><td><strong>Dimethoate 30% EC</strong> (Tafgor / Rogor)</td><td class="desc">పేనుబంక, పచ్చదోమ, తామర పురుగులను వేగంగా చంపుతుంది.</td><td><span class="dose">50 ml</span></td><td>₹180 – ₹220</td></tr>
-                        <tr><td><span class="badge low">Low</span></td><td><strong>Acephate 75% SP</strong> (Lancer)</td><td class="desc">పేనుబంక, పచ్చదోమ మరియు చిన్న లద్దెపురుగులకు పనిచేస్తుంది.</td><td><span class="dose">40 – 50 గ్రా</span></td><td>₹200 – ₹250</td></tr>
-                        <tr><td><span class="badge mid">Low-Mid</span></td><td><strong>Thiamethoxam 25% WG</strong> (Actara)</td><td class="desc">స్ప్రే లేదా డ్రిప్ ద్వారా తెల్లదోమ, పచ్చదోమను అరికడుతుంది.</td><td><span class="dose">10 – 12 గ్రా</span></td><td>₹200 – ₹300</td></tr>
-                        <tr><td><span class="badge mid">Mid</span></td><td><strong>Dinotefuran 20% SG</strong> (Osheen)</td><td class="desc">వేగంగా మొక్కలోకి వెళ్లి రసం పీల్చే పురుగులను నియంత్రిస్తుంది.</td><td><span class="dose">12 – 15 గ్రా</span></td><td>₹350 – ₹450</td></tr>
-                        <tr><td><span class="badge mid">Mid</span></td><td><strong>Carbosulfan 25% EC</strong> (Marshal)</td><td class="desc">తామర పురుగులు, పేనుబంక ఉధృతిలో నాక్‌డౌన్ కోసం వాడతారు.</td><td><span class="dose">50 ml</span></td><td>₹400 – ₹500</td></tr>
-                        <tr><td><span class="badge high">High</span></td><td><strong>Syngenta Pegasus</strong> (Diafenthiuron 50% WP)</td><td class="desc">తెల్లదోమ, తామర పురుగులు మరియు నల్లిపై పనిచేసే పాత తరం హై-ఎండ్ ఆప్షన్.</td><td><span class="dose">15 – 25 గ్రా</span></td><td>₹850 – ₹1,000</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div id="pest-borer-new" class="card pest-subpanel" style="display:none;">
-            <h2>🎯 Fruit Borer & Leaf Miner — New Generation</h2>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>స్థాయి</th><th>బ్రాండ్ & టెక్నికల్</th><th>పనితీరు వివరణ</th><th>25L ట్యాంక్ డోస్</th><th>ఎకరా ఖర్చు</th></tr></thead>
-                    <tbody>
-                        <tr><td><span class="badge low">Low-Mid</span></td><td><strong>Proclaim / EMA 5</strong> (Emamectin Benzoate 5% SG)</td><td class="desc">ట్రాన్స్‌లామినార్ యాక్షన్‌తో కాయతొలుచు, లద్దెపురుగు లార్వాలను చంపుతుంది.</td><td><span class="dose">10 – 12 గ్రా</span></td><td>₹450 – ₹650</td></tr>
-                        <tr><td><span class="badge mid">Mid</span></td><td><strong>Avaunt / K-Indox</strong> (Indoxacarb 14.5% SC)</td><td class="desc">పెద్ద కాయతొలుచు లార్వాలను తిండి తినకుండా ఆపేస్తుంది.</td><td><span class="dose">25 ml</span></td><td>₹750 – ₹950</td></tr>
-                        <tr><td><span class="badge mid">Mid</span></td><td><strong>ADAMA Barazide</strong> (Novaluron + Emamectin)</td><td class="desc">గుడ్లు, లార్వా దశలను రెండు రకాలుగా నియంత్రిస్తుంది.</td><td><span class="dose">45 ml</span></td><td>₹800 – ₹950</td></tr>
-                        <tr><td><span class="badge mid">Mid</span></td><td><strong>Bayer Fame</strong> (Flubendiamide 39.35% SC)</td><td class="desc">కాయతొలుచు పురుగుకు దీర్ఘకాలిక రక్షణ ఇస్తుంది.</td><td><span class="dose">7 – 8 ml</span></td><td>₹950 – ₹1,150</td></tr>
-                        <tr><td><span class="badge high">High</span></td><td><strong>FMC Coragen / Cover</strong> (Chlorantraniliprole 18.5% SC)</td><td class="desc">కాయతొలుచు పురుగు గుడ్లు, లార్వాలపై సుదీర్ఘ రక్షణ ఇస్తుంది.</td><td><span class="dose">8 – 10 ml</span></td><td>₹1,200 – ₹1,450</td></tr>
-                        <tr><td><span class="badge high">High</span></td><td><strong>BASF Exponus</strong> (Broflanilide 300 g/L SC)</td><td class="desc">మొండి కాయతొలుచు పురుగు, ఆకుతొలుచు పురుగు మరియు తామర పురుగులను ఒకేసారి చంపుతుంది (25L ట్యాంక్‌కి కేవలం 4 ml).</td><td><span class="dose">4 ml</span></td><td>₹1,500 – ₹1,700</td></tr>
-                        <tr><td><span class="badge high">High</span></td><td><strong>Godrej Gracia</strong> (Fluxametamide 10% EC)</td><td class="desc">ఆకుతొలుచు పురుగు (Tuta), కాయతొలుచు పురుగు, తామర పురుగులపై పనిచేస్తుంది.</td><td><span class="dose">20 ml</span></td><td>₹1,800 – ₹2,000</td></tr>
-                        <tr><td><span class="badge high">High</span></td><td><strong>Corteva Delegate</strong> (Spinetoram 11.7% SC)</td><td class="desc">ఆకుతొలుచు పురుగు (Tuta absoluta) మరియు కాయతొలుచు పురుగులను అరికడుతుంది.</td><td><span class="dose">22 – 25 ml</span></td><td>₹2,100 – ₹2,400</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div id="pest-borer-old" class="card pest-subpanel" style="display:none;">
-            <h2>🛡️ Fruit Borer & Leaf Miner — Old Generation</h2>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>స్థాయి</th><th>టెక్నికల్ & బ్రాండ్స్</th><th>పనితీరు వివరణ</th><th>25L ట్యాంక్ డోస్</th><th>ఎకరా ఖర్చు</th></tr></thead>
-                    <tbody>
-                        <tr><td><span class="badge low">Very Low</span></td><td><strong>Chlorpyrifos 20% EC</strong> (Dursban)</td><td class="desc">లద్దెపురుగు, కాయతొలుచు పురుగుపై తక్కువ ఖర్చు ఆప్షన్.</td><td><span class="dose">50 – 60 ml</span></td><td>₹200 – ₹280</td></tr>
-                        <tr><td><span class="badge low">Low</span></td><td><strong>Quinalphos 25% EC</strong> (Ekalux)</td><td class="desc">చిన్న లార్వాలను తక్షణమే నాక్‌డౌన్ చేస్తుంది.</td><td><span class="dose">50 ml</span></td><td>₹250 – ₹320</td></tr>
-                        <tr><td><span class="badge low">Low</span></td><td><strong>Lambda-cyhalothrin 5% EC</strong> (Karate)</td><td class="desc">పురుగు శరీరంపై పడిన వెంటనే నాక్‌డౌన్ చేస్తుంది.</td><td><span class="dose">20 – 25 ml</span></td><td>₹200 – ₹300</td></tr>
-                        <tr><td><span class="badge mid">Low-Mid</span></td><td><strong>Profenofos 50% EC</strong> (Curacron)</td><td class="desc">కాయతొలుచు పురుగు గుడ్లు మరియు చిన్న లార్వాలపై పనిచేస్తుంది.</td><td><span class="dose">50 ml</span></td><td>₹350 – ₹450</td></tr>
-                        <tr><td><span class="badge high">High</span></td><td><strong>Abamectin 1.9% EC</strong> (Vertimec)</td><td class="desc">ఆకుతొలుచు పురుగు (Leaf Miner) మరియు నల్లిని అరికడుతుంది.</td><td><span class="dose">20 – 25 ml</span></td><td>₹500 – ₹650</td></tr>
-                        <tr><td><span class="badge high">High</span></td><td><strong>Thiodicarb 75% WP</strong> (Larvin)</td><td class="desc">కాయతొలుచు పురుగు గుడ్లు మరియు లార్వాలను నాశనం చేస్తుంది.</td><td><span class="dose">35 – 40 గ్రా</span></td><td>₹550 – ₹700</td></tr>
-                        <tr><td><span class="badge high">High</span></td><td><strong>Novaluron 10% EC</strong> (Rimon)</td><td class="desc">చిన్న లార్వాలు కుబుసం విడవకుండా (IGR) ఆపేస్తుంది.</td><td><span class="dose">35 – 40 ml</span></td><td>₹600 – ₹750</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div id="pest-mites" class="card pest-subpanel" style="display:none;">
-            <h2>🕷️ Miticides (నల్లి మందులు)</h2>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>స్థాయి</th><th>టెక్నికల్ & బ్రాండ్స్</th><th>పనితీరు వివరణ</th><th>25L ట్యాంక్ డోస్</th><th>ఎకరా ఖర్చు</th></tr></thead>
-                    <tbody>
-                        <tr><td><span class="badge low">Low</span></td><td><strong>Wettable Sulfur 80% WP</strong></td><td class="desc">వేడి వాతావరణంలో ప్రారంభ దశ నల్లిని అరికడుతుంది.</td><td><span class="dose">50 – 60 గ్రా</span></td><td>₹250 – ₹350</td></tr>
-                        <tr><td><span class="badge mid">Mid</span></td><td><strong>Propargite 57% EC</strong> (Omite)</td><td class="desc">స్పర్శ, ఆవిరి యాక్షన్‌తో ఎర్ర నల్లిని నియంత్రిస్తుంది.</td><td><span class="dose">50 – 60 ml</span></td><td>₹650 – ₹850</td></tr>
-                        <tr><td><span class="badge high">High</span></td><td><strong>Spiromesifen 22.9% SC</strong> (Oberon)</td><td class="desc">నల్లి గుడ్లు, పిల్లలు, పెద్ద నల్లిపై పనిచేస్తుంది.</td><td><span class="dose">20 ml</span></td><td>₹1,100 – ₹1,400</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div id="pest-nema" class="card pest-subpanel" style="display:none;">
-            <h2>🌱 Nematicides (నులిపురుగుల మందులు)</h2>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>స్థాయి</th><th>టెక్నికల్ / రకం & బ్రాండ్స్</th><th>పనితీరు వివరణ</th><th>అప్లికేషన్ విధానం</th><th>ఎకరా ఖర్చు</th></tr></thead>
-                    <tbody>
-                        <tr><td><span class="badge low">Low / Bio</span></td><td><strong>Paecilomyces lilacinus / Pochonia</strong></td><td class="desc">మట్టిలోని నులిపురుగుల గుడ్లు, లార్వాలను తగ్గిస్తుంది.</td><td><span class="dose">డ్రిప్ / వేప పిండితో మట్టిలో</span></td><td>₹600 – ₹900</td></tr>
-                        <tr><td><span class="badge mid">Old</span></td><td><strong>Carbofuran 3% CG</strong> (Furadan)</td><td class="desc">వేరు మండలంలో మట్టిలో కలిపి వాడే సాంప్రదాయ గుళికలు.</td><td><span class="dose">మట్టిలో / బోదెల వద్ద</span></td><td>₹800 – ₹1,200</td></tr>
-                        <tr><td><span class="badge high">New / High</span></td><td><strong>Fluopyram 34.48% SC</strong> (Velum Prime)</td><td class="desc">నులిపురుగుల శక్తి ఉత్పత్తిని నిలిపి వేర్లు బలంగా ఉండేలా చేస్తుంది.</td><td><span class="dose">డ్రిప్ / రూట్ డ్రెంచింగ్</span></td><td>₹2,200 – ₹2,800</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <div id="section-fungicides" class="panel">
-        <div class="card">
-            <h2>🍄 Tomato Fungicides — Early Blight, Late Blight & Leaf Spot</h2>
-            <p class="desc">తడి ఆకులపై మొదలయ్యే <strong>Late Blight</strong> మరియు వలయాకార మచ్చలతో వచ్చే <strong>Early Blight</strong> నివారణకు FRAC గ్రూపులు మార్చి వాడాలి.</p>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>స్థాయి</th><th>బ్రాండ్ & టెక్నికల్</th><th>లక్ష్య తెగుళ్లు & పనితీరు</th><th>25L ట్యాంక్ డోస్</th><th>ఎకరా ఖర్చు</th></tr></thead>
-                    <tbody>
-                        <tr><td><span class="badge low">Low</span></td><td><strong>Mancozeb 75% WP</strong><br><span class="badge grp">FRAC M03</span></td><td class="desc">Early & Late Blight రాకముందే ఆకులపై రక్షణ పొర ఏర్పరుస్తుంది.</td><td><span class="dose">50 – 60 గ్రా</span></td><td>₹350 – ₹500</td></tr>
-                        <tr><td><span class="badge low">Low</span></td><td><strong>Bayer Antracol</strong> (Propineb 70% WP)<br><span class="badge grp">FRAC M03</span></td><td class="desc">Early Blight, Late Blight, Leaf Spot నివారణకు జింక్ కలిగిన కాంటాక్ట్ మందు.</td><td><span class="dose">50 – 60 గ్రా</span></td><td>₹550 – ₹750</td></tr>
-                        <tr><td><span class="badge mid">Mid</span></td><td><strong>Ridomil Gold</strong> (Metalaxyl-M + Mancozeb)</td><td class="desc">Late Blight మరియు తేమ వల్ల వచ్చే తెగుళ్లకు సిస్టమిక్ + కాంటాక్ట్ రక్షణ.</td><td><span class="dose">45 – 50 గ్రా</span></td><td>₹800 – ₹1,050</td></tr>
-                        <tr><td><span class="badge mid">Mid</span></td><td><strong>Amistar Top</strong> (Azoxystrobin + Difenoconazole)</td><td class="desc">Early & Late Blight, Leaf Spot పై సిస్టమిక్ + ట్రాన్స్‌లామినార్ నియంత్రణ.</td><td><span class="dose">25 ml</span></td><td>₹1,100 – ₹1,300</td></tr>
-                        <tr><td><span class="badge high">High</span></td><td><strong>BASF Zampro</strong> (Ametoctradin + Dimethomorph)</td><td class="desc">Late Blight మరియు Downy Mildew పై బలమైన నివారణ.</td><td><span class="dose">40 – 50 ml</span></td><td>₹1,400 – ₹1,800</td></tr>
-                        <tr><td><span class="badge high">High</span></td><td><strong>BASF Merivon</strong> (Fluxapyroxad + Pyraclostrobin)</td><td class="desc">Early Blight మరియు Septoria Leaf Spot పై దీర్ఘకాలిక రక్షణ.</td><td><span class="dose">20 – 25 ml</span></td><td>₹1,500 – ₹1,900</td></tr>
+                        <tr>
+                            <td><span class="badge low">Very Low</span></td>
+                            <td><strong>Acetamiprid 20% SP</strong><br>Pride / Sharp / Dhanpreet</td>
+                            <td class="desc">తెల్లదోమ మరియు పేనుబంకపై వేగంగా పనిచేసే బడ్జెట్ సిస్టమిక్ పొడి మందు.</td>
+                            <td><span class="dose">15 – 20 గ్రా</span></td>
+                            <td>₹150 – ₹200</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge low">Very Low</span></td>
+                            <td><strong>Imidacloprid 17.8% SL</strong><br>Confidor / Tatamida</td>
+                            <td class="desc">పేనుబంక, పచ్చదోమ మరియు ప్రారంభ దశ తెల్లదోమను నియంత్రించే సిస్టమిక్ మందు.</td>
+                            <td><span class="dose">12 – 15 ml</span></td>
+                            <td>₹150 – ₹250</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge low">Low</span></td>
+                            <td><strong>Dimethoate 30% EC</strong><br>Tafgor / Rogor</td>
+                            <td class="desc">పేనుబంక, పచ్చదోమ, తామర పురుగులను తక్షణమే చంపే కాంటాక్ట్ & సిస్టమిక్ మందు.</td>
+                            <td><span class="dose">50 ml</span></td>
+                            <td>₹180 – ₹220</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge low">Low</span></td>
+                            <td><strong>Acephate 75% SP</strong><br>Lancer / Starthene</td>
+                            <td class="desc">పేనుబంక, పచ్చదోమ మరియు చిన్న లద్దెపురుగులను తక్కువ ఖర్చుతో అరికట్టే పొడి మందు.</td>
+                            <td><span class="dose">40 – 50 గ్రా</span></td>
+                            <td>₹200 – ₹250</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge mid">Low-Mid</span></td>
+                            <td><strong>Thiamethoxam 25% WG</strong><br>Actara / Anant</td>
+                            <td class="desc">ఆకు అడుగున దాక్కున్న తెల్లదోమ, పచ్చదోమపై 10–12 రోజుల రక్షణ ఇస్తుంది; డ్రిప్‌లోనూ వాడవచ్చు.</td>
+                            <td><span class="dose">10 – 12 గ్రా</span></td>
+                            <td>₹200 – ₹300</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge mid">Mid</span></td>
+                            <td><strong>Dinotefuran 20% SG</strong><br>Osheen / Token</td>
+                            <td class="desc">వేగంగా మొక్కలోకి వెళ్లి తెల్లదోమ, పచ్చదోమను అరికట్టే అడ్వాన్స్‌డ్ నియోనికోటినాయిడ్ మందు.</td>
+                            <td><span class="dose">12 – 15 గ్రా</span></td>
+                            <td>₹350 – ₹450</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge mid">Mid</span></td>
+                            <td><strong>Carbosulfan 25% EC</strong><br>Marshal</td>
+                            <td class="desc">తామర పురుగులు (Thrips) మరియు పేనుబంక ఉధృతిలో నాక్‌డౌన్ కోసం వాడతారు.</td>
+                            <td><span class="dose">50 ml</span></td>
+                            <td>₹400 – ₹500</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High</span></td>
+                            <td><strong>Syngenta Pegasus</strong><br>Diafenthiuron 50% WP<br><span class="badge grp">IRAC Group 12A</span></td>
+                            <td class="desc">తెల్లదోమ, తామర పురుగులు, పచ్చదోమ మరియు ఎర్ర నల్లిని నియంత్రించే శక్తివంతమైన పాత తరం హై-ఎండ్ ఆప్షన్.</td>
+                            <td><span class="dose">15 – 25 గ్రా</span></td>
+                            <td>₹850 – ₹1,000</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
             <div class="note">
-                <strong>🔄 Rotation Tip:</strong> ఒకే ఫంగిసైడ్ గ్రూపును వరుసగా కొట్టకండి; తడి ఆకులు, దట్టమైన కొమ్మలను తొలగించి గాలి ప్రసరణ పెంచండి.
+                <strong>⚠️ గమనిక:</strong> Tafgor, Lancer, Marshal వంటి మందులు ఎక్కువగా వాడితే మిత్రపురుగులు తగ్గి తర్వాత ఎర్ర నల్లి పెరిగే అవకాశం ఉంటుంది.
+            </div>
+        </div>
+
+        <!-- SUB-TAB 4: BORER & LEAF MINER NEW GEN -->
+        <div id="pest-borer-new" class="card pest-subpanel" style="display:none;">
+            <h2>🎯 కాయతొలుచు & ఆకుతొలుచు పురుగులు — న్యూ జనరేషన్</h2>
+            <p class="desc">కాయతొలుచు పురుగు (Helicoverpa) మరియు ఆకుతొలుచు పురుగు (Tuta absoluta / Leaf Miner) నివారణ మందులు:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>స్థాయి</th>
+                            <th>బ్రాండ్ & టెక్నికల్</th>
+                            <th>పనితీరు & ప్రత్యేకత (Description)</th>
+                            <th>25L ట్యాంక్ డోస్</th>
+                            <th>ఎకరా ఖర్చు</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge low">Low-Mid</span></td>
+                            <td><strong>Syngenta Proclaim / EMA 5</strong><br>Emamectin Benzoate 5% SG<br><span class="badge grp">IRAC Group 6</span></td>
+                            <td class="desc">ట్రాన్స్‌లామినార్ యాక్షన్‌తో కాయతొలుచు పురుగు, లద్దెపురుగు లార్వాలను పక్షవాతానికి గురిచేసి చంపుతుంది.</td>
+                            <td><span class="dose">10 – 12 గ్రా</span></td>
+                            <td>₹450 – ₹650</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge mid">Mid-Range</span></td>
+                            <td><strong>Avaunt / K-Indox</strong><br>Indoxacarb 14.5% SC<br><span class="badge grp">IRAC Group 22A</span></td>
+                            <td class="desc">ఎదిగిన పెద్ద కాయతొలుచు లార్వాల నాడీ వ్యవస్థను బ్లాక్ చేసి కాయలను కొరకకుండా ఆపేస్తుంది.</td>
+                            <td><span class="dose">25 ml</span></td>
+                            <td>₹750 – ₹950</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge mid">Mid-Range</span></td>
+                            <td><strong>ADAMA Barazide</strong><br>Novaluron 5.25% + Emamectin 0.9% SC</td>
+                            <td class="desc">గుడ్లు పొదగకుండా, పిల్లలు ఎదగకుండా ఆపడంతో పాటు కాయతొలుచు లార్వాలను తక్షణమే చంపుతుంది.</td>
+                            <td><span class="dose">45 ml</span></td>
+                            <td>₹800 – ₹950</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge mid">Mid-Range</span></td>
+                            <td><strong>Bayer Fame</strong><br>Flubendiamide 39.35% SC<br><span class="badge grp">IRAC Group 28</span></td>
+                            <td class="desc">కాయతొలుచు పురుగు కండరాల కదలికలను ఆపేసి 12–15 రోజుల పాటు దీర్ఘకాలిక రక్షణ ఇస్తుంది.</td>
+                            <td><span class="dose">7 – 8 ml</span></td>
+                            <td>₹950 – ₹1,150</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High-End</span></td>
+                            <td><strong>FMC Coragen / Cover</strong><br>Chlorantraniliprole 18.5% SC<br><span class="badge grp">IRAC Group 28</span></td>
+                            <td class="desc">కాయతొలుచు పురుగు గుడ్లు మరియు లార్వాలపై పనిచేసి 15–20 రోజుల పాటు కాయలకు రంధ్రాలు పడకుండా కాపాడుతుంది.</td>
+                            <td><span class="dose">8 – 10 ml</span></td>
+                            <td>₹1,200 – ₹1,450</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High-End</span></td>
+                            <td><strong>BASF Exponus</strong><br>Broflanilide 300 g/L SC<br><span class="badge grp">IRAC Group 30</span></td>
+                            <td class="desc">మొండి కాయతొలుచు పురుగు, ఆకుతొలుచు పురుగు మరియు తామర పురుగులను ఒకేసారి చంపుతుంది (25L ట్యాంక్‌కి కేవలం 4 ml).</td>
+                            <td><span class="dose">4 ml</span></td>
+                            <td>₹1,500 – ₹1,700</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High-End</span></td>
+                            <td><strong>Godrej Gracia</strong><br>Fluxametamide 10% EC<br><span class="badge grp">IRAC Group 30</span></td>
+                            <td class="desc">ఆకుతొలుచు పురుగు (Tuta absoluta), కాయతొలుచు పురుగు మరియు తామర పురుగులపై ట్రాన్స్‌లామినార్ యాక్షన్ చూపుతుంది.</td>
+                            <td><span class="dose">20 ml</span></td>
+                            <td>₹1,800 – ₹2,000</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High-End</span></td>
+                            <td><strong>Corteva Delegate</strong><br>Spinetoram 11.7% SC<br><span class="badge grp">IRAC Group 5</span></td>
+                            <td class="desc">ఆకు పొరల మధ్య దాక్కునే ఆకుతొలుచు పురుగు (Tuta absoluta) మరియు కాయతొలుచు పురుగులను నాశనం చేస్తుంది.</td>
+                            <td><span class="dose">22 – 25 ml</span></td>
+                            <td>₹2,100 – ₹2,400</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="tip">
+                <strong>💡 Tuta చిట్కా:</strong> ఆకుల్లో పాము లాంటి చారలు కనిపించిన వెంటనే <strong>Delegate</strong> లేదా <strong>Exponus / Gracia</strong> కొట్టండి; ఎకరానికి 8–10 ఫెరమోన్ ట్రాప్స్ పెట్టండి.
+            </div>
+        </div>
+
+        <!-- SUB-TAB 5: BORER & LEAF MINER OLD GEN -->
+        <div id="pest-borer-old" class="card pest-subpanel" style="display:none;">
+            <h2>🛡️ కాయతొలుచు & ఆకుతొలుచు పురుగులు — ఓల్డ్ జనరేషన్</h2>
+            <p class="desc">తక్కువ ఖర్చు బేసిక్ మందుల నుండి గుడ్లు/లార్వా/లీఫ్ మైనర్‌పై పనిచేసే High-tier మందుల వరకు వివరాలు:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>స్థాయి</th>
+                            <th>టెక్నికల్ & బ్రాండ్స్</th>
+                            <th>పనితీరు & ప్రత్యేకత (Description)</th>
+                            <th>25L ట్యాంక్ డోస్</th>
+                            <th>ఎకరా ఖర్చు</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge low">Very Low</span></td>
+                            <td><strong>Chlorpyrifos 20% EC</strong><br>Dursban / Tricel</td>
+                            <td class="desc">లద్దెపురుగు, కాయతొలుచు పురుగుపై కాంటాక్ట్ & గ్యాస్ యాక్షన్‌తో పనిచేసే చౌకైన మందు.</td>
+                            <td><span class="dose">50 – 60 ml</span></td>
+                            <td>₹200 – ₹280</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge low">Low</span></td>
+                            <td><strong>Quinalphos 25% EC</strong><br>Ekalux / Flash</td>
+                            <td class="desc">చిన్న లార్వాలను తక్షణమే నాక్‌డౌన్ చేసే కాంటాక్ట్ మందు.</td>
+                            <td><span class="dose">50 ml</span></td>
+                            <td>₹250 – ₹320</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge low">Low</span></td>
+                            <td><strong>Lambda-cyhalothrin 5% EC</strong><br>Karate / Attack CS</td>
+                            <td class="desc">పురుగు శరీరంపై పడిన వెంటనే నాడీ వ్యవస్థను దెబ్బతీసి నాక్‌డౌన్ చేస్తుంది.</td>
+                            <td><span class="dose">20 – 25 ml</span></td>
+                            <td>₹200 – ₹300</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge mid">Low-Mid</span></td>
+                            <td><strong>Profenofos 50% EC</strong><br>Curacron / Carina</td>
+                            <td class="desc">కాయతొలుచు పురుగు గుడ్లు పొదగకుండా మరియు చిన్న లార్వాలను చంపడానికి పనిచేస్తుంది.</td>
+                            <td><span class="dose">50 ml</span></td>
+                            <td>₹350 – ₹450</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High</span></td>
+                            <td><strong>Abamectin 1.9% EC</strong><br>Vertimec / Abacin</td>
+                            <td class="desc">ఆకు పొరల మధ్య ఉండే ఆకుతొలుచు పురుగు (Leaf Miner) మరియు ఎర్ర నల్లిని నియంత్రిస్తుంది.</td>
+                            <td><span class="dose">20 – 25 ml</span></td>
+                            <td>₹500 – ₹650</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High</span></td>
+                            <td><strong>Thiodicarb 75% WP</strong><br>Larvin</td>
+                            <td class="desc">కాయతొలుచు పురుగు గుడ్లను మరియు లార్వాలను నాశనం చేసే కార్బమేట్ పొడి మందు.</td>
+                            <td><span class="dose">35 – 40 గ్రా</span></td>
+                            <td>₹550 – ₹700</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High</span></td>
+                            <td><strong>Novaluron 10% EC</strong><br>Rimon</td>
+                            <td class="desc">చిన్న లార్వాలు కుబుసం విడవకుండా (IGR) ఆపేసి దీర్ఘకాల రక్షణ ఇస్తుంది.</td>
+                            <td><span class="dose">35 – 40 ml</span></td>
+                            <td>₹600 – ₹750</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note">
+                <strong>⚠️ కోత జాగ్రత్త:</strong> కాయల కోత సమయంలో Chlorpyrifos, Quinalphos, Profenofos వాడకండి; తక్కువ PHI ఉన్న మందులను లేబుల్ ప్రకారం వాడండి.
+            </div>
+        </div>
+
+        <!-- SUB-TAB 6: MITICIDES -->
+        <div id="pest-mites" class="card pest-subpanel" style="display:none;">
+            <h2>🕷️ నల్లి మందులు (Miticides — Low నుండి High Cost)</h2>
+            <p class="desc">ఎర్ర నల్లి (Red Spider Mite) మరియు పసుపు నల్లి నివారణకు ఉపయోగపడే మందులు:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>స్థాయి</th>
+                            <th>టెక్నికల్ & బ్రాండ్స్</th>
+                            <th>పనితీరు & ప్రత్యేకత (Description)</th>
+                            <th>25L ట్యాంక్ డోస్</th>
+                            <th>ఎకరా ఖర్చు</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge low">Low</span></td>
+                            <td><strong>Wettable Sulfur 80% WP</strong><br>Cosavet / Sulfex</td>
+                            <td class="desc">వేడి వాతావరణంలో ప్రారంభ దశ నల్లిని తక్కువ ఖర్చుతో అరికడుతుంది. (ఎక్కువ ఎండలో లేదా నూనె మందులతో కలిపి కొట్టవద్దు).</td>
+                            <td><span class="dose">50 – 60 గ్రా</span></td>
+                            <td>₹250 – ₹350</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge mid">Mid</span></td>
+                            <td><strong>Propargite 57% EC</strong><br>Dhanuka Omite</td>
+                            <td class="desc">స్పర్శ (Contact) మరియు ఆవిరి (Vapor) యాక్షన్‌తో దట్టమైన ఆకుల మధ్య ఉన్న ఎర్ర నల్లిని నియంత్రిస్తుంది.</td>
+                            <td><span class="dose">50 – 60 ml</span></td>
+                            <td>₹650 – ₹850</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High</span></td>
+                            <td><strong>Spiromesifen 22.9% SC</strong><br>Bayer Oberon</td>
+                            <td class="desc">నల్లి గుడ్లు, పిల్లలు మరియు పెద్ద నల్లి కొవ్వు ఉత్పత్తిని ఆపి పూర్తిగా నియంత్రిస్తుంది; తెల్లదోమ పిల్లలపై కూడా పనిచేస్తుంది.</td>
+                            <td><span class="dose">20 ml</span></td>
+                            <td>₹1,100 – ₹1,400</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SUB-TAB 7: NEMATICIDES -->
+        <div id="pest-nema" class="card pest-subpanel" style="display:none;">
+            <h2>🌱 నులిపురుగుల మందులు (Nematicides — Root-knot Nematodes)</h2>
+            <p class="desc">మట్టిలోని రూట్-నాట్ నులిపురుగుల (వేరు బుడిపెలు) నివారణకు డ్రిప్ లేదా డ్రెంచింగ్ ద్వారా వాడే మందులు:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>స్థాయి</th>
+                            <th>టెక్నికల్ / రకం & బ్రాండ్స్</th>
+                            <th>పనితీరు & అప్లికేషన్ వివరణ (Description)</th>
+                            <th>అప్లికేషన్ విధానం</th>
+                            <th>ఎకరా ఖర్చు</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge low">Low / Bio</span></td>
+                            <td><strong>Paecilomyces lilacinus / Pochonia</strong><br>బయో-నెమటోడ్ కంట్రోల్</td>
+                            <td class="desc">మట్టిలోని నులిపురుగుల గుడ్లు, లార్వాలపై దాడి చేసి సంఖ్యను తగ్గిస్తుంది; వేరు మండలంలో మేలు చేసే శిలీంధ్రం పెరిగి వేర్లను కాపాడుతుంది.</td>
+                            <td><span class="dose">డ్రిప్ / వేప పిండితో మట్టిలో</span></td>
+                            <td>₹600 – ₹900</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge mid">Old</span></td>
+                            <td><strong>Carbofuran 3% CG</strong><br>Furadan (సాంప్రదాయ గుళికలు)</td>
+                            <td class="desc">వేరు మండలంలో మట్టిలో కలిపి వాడే సాంప్రదాయ గుళికల మందు. (సేఫ్టీ, రెసిడ్యూ నియమాలను ఖచ్చితంగా పాటించి లేబుల్ ప్రకారం వాడాలి).</td>
+                            <td><span class="dose">మట్టిలో / బోదెల వద్ద</span></td>
+                            <td>₹800 – ₹1,200</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">New / High</span></td>
+                            <td><strong>Fluopyram 34.48% SC</strong><br>Bayer Velum Prime</td>
+                            <td class="desc">నులిపురుగుల శక్తి ఉత్పత్తిని (Mitochondrial Complex II) నిలిపివేసి కదలకుండా చేస్తుంది; వేర్లు బాగా ఎదిగేలా చేస్తుంది.</td>
+                            <td><span class="dose">డ్రిప్ / రూట్ డ్రెంచింగ్</span></td>
+                            <td>₹2,200 – ₹2,800</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="tip">
+                <strong>💧 డ్రిప్ & తేమ చిట్కా:</strong> మందు వదిలే ముందు, తర్వాత మట్టిలో తగినంత తేమ ఉండేలా చూసుకోవాలి.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MAIN SECTION 2: FUNGICIDES -->
+    <div id="section-fungicides" class="panel">
+        <div class="card">
+            <h2>🍄 శిలీంధ్ర నాశకాలు (Fungicides — Early Blight, Late Blight & Leaf Spot)</h2>
+            <p class="desc">తేమ, మంచు మరియు వర్షాకాలంలో వచ్చే ఆకుమాడు (Blight), ఆకుమచ్చ (Leaf Spot) తెగుళ్ల నివారణకు FRAC గ్రూపులు మార్చి వాడాలి:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>స్థాయి</th>
+                            <th>బ్రాండ్ & టెక్నికల్</th>
+                            <th>లక్ష్య తెగుళ్లు & పనితీరు (Description)</th>
+                            <th>25L ట్యాంక్ డోస్</th>
+                            <th>ఎకరా ఖర్చు</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge low">Low</span></td>
+                            <td><strong>Mancozeb 75% WP</strong><br><span class="badge grp">FRAC M03</span></td>
+                            <td class="desc">Early & Late Blight రాకముందే ఆకులపై రక్షణ పొర ఏర్పరుస్తుంది.</td>
+                            <td><span class="dose">50 – 60 గ్రా</span></td>
+                            <td>₹350 – ₹500</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge low">Low</span></td>
+                            <td><strong>Bayer Antracol</strong><br>Propineb 70% WP <span class="badge grp">FRAC M03</span></td>
+                            <td class="desc">Early Blight, Late Blight మరియు Leaf Spot నివారణకు జింక్ కలిగిన కాంటాక్ట్ మందు.</td>
+                            <td><span class="dose">50 – 60 గ్రా</span></td>
+                            <td>₹550 – ₹750</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge mid">Mid</span></td>
+                            <td><strong>Syngenta Ridomil Gold</strong><br>Metalaxyl-M 4% + Mancozeb 64% WP</td>
+                            <td class="desc">Late Blight మరియు తేమ వల్ల వచ్చే తెగుళ్లకు సిస్టమిక్ + కాంటాక్ట్ రక్షణ ఇస్తుంది.</td>
+                            <td><span class="dose">45 – 50 గ్రా</span></td>
+                            <td>₹800 – ₹1,050</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge mid">Mid</span></td>
+                            <td><strong>Syngenta Amistar Top</strong><br>Azoxystrobin 18.2% + Difenoconazole 11.4% SC</td>
+                            <td class="desc">Early & Late Blight, Leaf Spot పై సిస్టమిక్ + ట్రాన్స్‌లామినార్ నియంత్రణ ఇస్తుంది.</td>
+                            <td><span class="dose">25 ml</span></td>
+                            <td>₹1,100 – ₹1,300</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High</span></td>
+                            <td><strong>BASF Zampro</strong><br>Ametoctradin 27% + Dimethomorph 20.27% SC</td>
+                            <td class="desc">Late Blight మరియు Downy Mildew పై బలమైన నివారణ మరియు తక్కువ PHI కలిగి ఉంటుంది.</td>
+                            <td><span class="dose">40 – 50 ml</span></td>
+                            <td>₹1,400 – ₹1,800</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High</span></td>
+                            <td><strong>BASF Merivon</strong><br>Fluxapyroxad + Pyraclostrobin SC</td>
+                            <td class="desc">Early Blight మరియు Septoria Leaf Spot పై దీర్ఘకాలిక రక్షణ మరియు మొక్క ఆరోగ్యానికి తోడ్పడుతుంది.</td>
+                            <td><span class="dose">20 – 25 ml</span></td>
+                            <td>₹1,500 – ₹1,900</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note">
+                <strong>🔄 Rotation Tip:</strong> ఒకే ఫంగిసైడ్ గ్రూపును వరుసగా కొట్టకండి; గాలి ప్రసరణ కోసం దట్టమైన కొమ్మలు, నేలకు తగిలే ఆకులు శుభ్రంగా ఉంచండి.
             </div>
         </div>
     </div>
+
 </div>
 
 <footer>
-    <p>టమాటా పంట యాజమాన్యం • లేబుల్ డోసేజ్ & PHI నియమాలు పాటించండి</p>
+    <p>టమాటా పంట యాజమాన్యం • ఆకుల అడుగు భాగం తడిచేలా పిచికారీ చేయండి • లేబుల్ డోసేజ్ & PHI నియమాలు పాటించండి</p>
 </footer>
 
 <script>
@@ -232,11 +800,16 @@
     }
 
     function switchPestSub(event, id) {
-        document.querySelectorAll('.pest-subpanel').forEach(el => el.style.display = 'none');
-        document.querySelectorAll('.sub-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.pest-subpanel').forEach(el => {
+            el.style.display = 'none';
+        });
+        document.querySelectorAll('.sub-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
         document.getElementById(id).style.display = 'block';
         event.currentTarget.classList.add('active');
     }
 </script>
+
 </body>
 </html>
