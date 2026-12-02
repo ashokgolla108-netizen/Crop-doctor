@@ -282,6 +282,13 @@
     <button class="sub-btn" onclick="switchPestSub(event, 'pest-nema')">Nematicides (నులిపురుగులు)</button>
 </div>
 
+<div id="fungicide-subnav" class="sub-nav hidden">
+    <button class="sub-btn active" onclick="switchFungSub(event, 'fung-overview')">తెగుళ్ల రకాలు</button>
+    <button class="sub-btn" onclick="switchFungSub(event, 'fung-early-old')">Early Blight (Old Gen)</button>
+    <button class="sub-btn" onclick="switchFungSub(event, 'fung-early-new')">Early Blight (New Gen)</button>
+    <button class="sub-btn" onclick="switchFungSub(event, 'fung-general')">All Blights & Spots</button>
+</div>
+
 <div class="container">
 
     <!-- MAIN SECTION 1: PESTICIDES -->
@@ -353,7 +360,7 @@
                         <tr>
                             <td><span class="badge high">High-End</span></td>
                             <td><strong>BASF Efficon</strong><br>Dimpropyridaz 120 g/L SL<br><span class="badge grp">IRAC Group 36</span></td>
-                            <td class="desc">పురుగుల ఇంద్రియాలను బ్లాక్ చేసి, కొన్ని గంటల్లోనే తెల్లదోమ ఎగరకుండా, ఆకుపై వాలకుండా చేస్తుంది. ఆకుముడత వైరస్ వ్యాప్తిని వెంటనే అరికడుతుంది.</td>
+                            <td class="desc">సరికొత్త టెక్నాలజీ: పురుగుల ఇంద్రియాలను బ్లాక్ చేసి, కొన్ని గంటల్లోనే తెల్లదోమ ఎగరకుండా, ఆకుపై వాలకుండా చేస్తుంది. ఆకుముడత వైరస్ వ్యాప్తిని వెంటనే అరికడుతుంది.</td>
                             <td><span class="dose">35 – 45 ml</span></td>
                             <td>₹1,550 – ₹2,000</td>
                         </tr>
@@ -717,16 +724,34 @@
 
     <!-- MAIN SECTION 2: FUNGICIDES -->
     <div id="section-fungicides" class="panel">
-        <div class="card">
-            <h2>🍄 శిలీంధ్ర నాశకాలు (Fungicides — Early Blight, Late Blight & Leaf Spot)</h2>
-            <p class="desc">తేమ, మంచు మరియు వర్షాకాలంలో వచ్చే ఆకుమాడు (Blight), ఆకుమచ్చ (Leaf Spot) తెగుళ్ల నివారణకు FRAC గ్రూపులు మార్చి వాడాలి:</p>
+
+        <!-- FUNGICIDE SUB-TAB 1: OVERVIEW -->
+        <div id="fung-overview" class="card fung-subpanel">
+            <h2>🍄 శిలీంధ్ర తెగుళ్ల రకాలు (Target Diseases)</h2>
+            <ul>
+                <li><strong>ఎర్లీ బ్లైట్ (Early Blight - <em>Alternaria solani</em>):</strong> కింది ముదురు ఆకులపై గుండ్రని వలయాకార మచ్చలు (Target rings) మరియు పసుపు రంగు అంచు కనిపిస్తాయి.</li>
+                <li><strong>లేట్ బ్లైట్ (Late Blight - <em>Phytophthora infestans</em>):</strong> చల్లని, మబ్బు లేదా వర్షపు వాతావరణంలో ఆకుల అంచుల వద్ద తడిసినట్లుగా గోధుమ/నలుపు మచ్చలు వేగంగా వ్యాపిస్తాయి.</li>
+                <li><strong>ఆకుమచ్చ తెగుళ్లు (Leaf Spots — Septoria / Frog Eye):</strong> ఆకులపై చిన్న గుండ్రని మచ్చలు ఏర్పడతాయి.</li>
+                <li><strong>బూడిద తెగులు & కాయ కుళ్లు (Powdery Mildew / Fruit Rot):</strong> ఆకులపై తెల్లటి పొర లేదా కాయలపై మచ్చలు/కుళ్లు కనిపిస్తాయి.</li>
+            </ul>
+            <h3>పనిచేసే విధానం (Mode of Action)</h3>
+            <ul>
+                <li><strong>Contact / Protectant:</strong> ఆకులపై రక్షణ పొరలా ఉండి తెగులు రాకముందే అడ్డుకుంటుంది.</li>
+                <li><strong>Systemic / Translaminar:</strong> మొక్కలోకి వెళ్లి లోపలి ఇన్ఫెక్షన్ అదుపు చేయడంలో, కొత్త చిగుళ్లను కాపాడటంలో తోడ్పడుతుంది.</li>
+            </ul>
+        </div>
+
+        <!-- FUNGICIDE SUB-TAB 2: EARLY BLIGHT OLD GEN -->
+        <div id="fung-early-old" class="card fung-subpanel" style="display:none;">
+            <h2>🛡️ ఎర్లీ బ్లైట్ — ఓల్డ్ జనరేషన్ (Low నుండి High-End)</h2>
+            <p class="desc">ముందస్తు రక్షణ (Preventive) మరియు ప్రారంభ దశ నియంత్రణకు ఉపయోగపడే ఓల్డ్ జనరేషన్ మందులు:</p>
             <div class="table-wrap">
                 <table>
                     <thead>
                         <tr>
                             <th>స్థాయి</th>
-                            <th>బ్రాండ్ & టెక్నికల్</th>
-                            <th>లక్ష్య తెగుళ్లు & పనితీరు (Description)</th>
+                            <th>టెక్నికల్ & బ్రాండ్స్</th>
+                            <th>పనితీరు & ప్రత్యేకత (Description)</th>
                             <th>25L ట్యాంక్ డోస్</th>
                             <th>ఎకరా ఖర్చు</th>
                         </tr>
@@ -734,18 +759,98 @@
                     <tbody>
                         <tr>
                             <td><span class="badge low">Low</span></td>
-                            <td><strong>Mancozeb 75% WP</strong><br><span class="badge grp">FRAC M03</span></td>
-                            <td class="desc">Early & Late Blight రాకముందే ఆకులపై రక్షణ పొర ఏర్పరుస్తుంది.</td>
+                            <td><strong>Mancozeb 75% WP</strong><br>Indofil M-45 / Dhanuka M-45 <span class="badge grp">FRAC M03</span></td>
+                            <td class="desc">ఆకులపై రక్షణ పొరలా ఉండి <em>Alternaria</em> బీజాలు మొలకెత్తకుండా అడ్డుకుంటుంది. తక్కువ ఖర్చుతో ప్రివెంటివ్ స్ప్రేగా మంచి ఆప్షన్.</td>
                             <td><span class="dose">50 – 60 గ్రా</span></td>
                             <td>₹350 – ₹500</td>
                         </tr>
                         <tr>
-                            <td><span class="badge low">Low</span></td>
-                            <td><strong>Bayer Antracol</strong><br>Propineb 70% WP <span class="badge grp">FRAC M03</span></td>
-                            <td class="desc">Early Blight, Late Blight మరియు Leaf Spot నివారణకు జింక్ కలిగిన కాంటాక్ట్ మందు.</td>
+                            <td><span class="badge mid">Low-Mid</span></td>
+                            <td><strong>Propineb 70% WP</strong><br>Bayer Antracol <span class="badge grp">FRAC M03</span></td>
+                            <td class="desc">ఎర్లీ బ్లైట్ మరియు ఆకుమచ్చలను అరికట్టే కాంటాక్ట్ మందు; జింక్ ఉండటం వల్ల మొక్క ఆరోగ్యంగా ఉంటుంది.</td>
                             <td><span class="dose">50 – 60 గ్రా</span></td>
                             <td>₹550 – ₹750</td>
                         </tr>
+                        <tr>
+                            <td><span class="badge high">Old High-End</span></td>
+                            <td><strong>Metiram 70% WG</strong> (BASF Polyram)<br>లేదా <strong>Chlorothalonil 75% WP</strong> (Kavach)</td>
+                            <td class="desc">ఓల్డ్ జనరేషన్‌లో మెరుగైన ఫార్ములేషన్/హై-ఎండ్ కాంటాక్ట్ ఆప్షన్లు; ఆకులపై సమానంగా ఉండి ఎర్లీ బ్లైట్, ఆకుమచ్చలను అరికట్టడంలో తోడ్పడతాయి.</td>
+                            <td><span class="dose">50 – 75 గ్రా</span></td>
+                            <td>₹750 – ₹1,100</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- FUNGICIDE SUB-TAB 3: EARLY BLIGHT NEW GEN -->
+        <div id="fung-early-new" class="card fung-subpanel" style="display:none;">
+            <h2>🚀 ఎర్లీ బ్లైట్ — న్యూ జనరేషన్ (Low-Mid నుండి High-End)</h2>
+            <p class="desc">మచ్చలు వ్యాపిస్తున్నప్పుడు లేదా తెగులు ఉధృతి ఉన్నప్పుడు బలమైన, దీర్ఘకాలిక రక్షణ ఇచ్చే న్యూ జనరేషన్ మందులు:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>స్థాయి</th>
+                            <th>బ్రాండ్ & టెక్నికల్</th>
+                            <th>పనితీరు & ప్రత్యేకత (Description)</th>
+                            <th>25L ట్యాంక్ డోస్</th>
+                            <th>ఎకరా ఖర్చు</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge low">Low-Mid</span></td>
+                            <td><strong>Hexaconazole 5% SC / EC</strong><br>Contaf / Sitara <span class="badge grp">FRAC 3</span></td>
+                            <td class="desc">ట్రైయాజోల్ సిస్టమిక్ మందు; ఆకుల్లోకి వెళ్లి వ్యాపిస్తున్న మచ్చలను అదుపు చేయడంలో సహాయపడుతుంది.</td>
+                            <td><span class="dose">25 – 35 ml</span></td>
+                            <td>₹400 – ₹600</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge mid">Mid-Range</span></td>
+                            <td><strong>Syngenta Amistar Top</strong><br>Azoxystrobin 18.2% + Difenoconazole 11.4% SC <span class="badge grp">FRAC 11 + 3</span></td>
+                            <td class="desc">స్ట్రోబిలురిన్ + ట్రైయాజోల్ కలయిక; ఎర్లీ బ్లైట్ మరియు ఆకుమచ్చలపై సిస్టమిక్ + ట్రాన్స్‌లామినార్ రక్షణ ఇస్తుంది.</td>
+                            <td><span class="dose">25 ml</span></td>
+                            <td>₹1,100 – ₹1,300</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High-End</span></td>
+                            <td><strong>Bayer Nativo</strong><br>Tebuconazole 50% + Trifloxystrobin 25% WG <span class="badge grp">FRAC 3 + 11</span></td>
+                            <td class="desc">బ్రాడ్-స్పెక్ట్రమ్ డ్యూయల్ యాక్షన్ మందు; ఎర్లీ బ్లైట్ మరియు ఆకుమచ్చ తెగుళ్లను సమర్థవంతంగా అదుపు చేస్తుంది.</td>
+                            <td><span class="dose">15 – 20 గ్రా</span></td>
+                            <td>₹1,300 – ₹1,600</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge high">High-End</span></td>
+                            <td><strong>BASF Merivon</strong><br>Fluxapyroxad 250 g/L + Pyraclostrobin 250 g/L SC <span class="badge grp">FRAC 7 + 11</span></td>
+                            <td class="desc">SDHI + స్ట్రోబిలురిన్ కొత్త తరం కలయిక; ఎర్లీ బ్లైట్ మరియు ఆకుమచ్చలపై దీర్ఘకాలిక రక్షణ ఇస్తుంది.</td>
+                            <td><span class="dose">20 – 25 ml</span></td>
+                            <td>₹1,500 – ₹1,900</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="tip">
+                <strong>🔄 Rotation Tip:</strong> ఒకే ఫంగిసైడ్ గ్రూప్‌ను వరుసగా కొట్టకుండా Mancozeb / Propineb వంటి కాంటాక్ట్ మందులతో మార్చి వాడండి.
+            </div>
+        </div>
+
+        <!-- FUNGICIDE SUB-TAB 4: ALL BLIGHTS & SPOTS -->
+        <div id="fung-general" class="card fung-subpanel" style="display:none;">
+            <h2>🍄 Late Blight, Leaf Spot & ఇతర ఫంగల్ నియంత్రణ</h2>
+            <p class="desc">తేమ/మంచు/వర్షాకాలంలో Late Blight, Leaf Spot మొదలైన తెగుళ్ల నియంత్రణకు అదనపు మందులు:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>స్థాయి</th>
+                            <th>బ్రాండ్ & టెక్నికల్</th>
+                            <th>లక్ష్య తెగుళ్లు & పనితీరు</th>
+                            <th>25L ట్యాంక్ డోస్</th>
+                            <th>ఎకరా ఖర్చు</th>
+                        </tr>
+                    </thead>
+                    <tbody>
                         <tr>
                             <td><span class="badge mid">Mid</span></td>
                             <td><strong>Syngenta Ridomil Gold</strong><br>Metalaxyl-M 4% + Mancozeb 64% WP</td>
@@ -754,33 +859,20 @@
                             <td>₹800 – ₹1,050</td>
                         </tr>
                         <tr>
-                            <td><span class="badge mid">Mid</span></td>
-                            <td><strong>Syngenta Amistar Top</strong><br>Azoxystrobin 18.2% + Difenoconazole 11.4% SC</td>
-                            <td class="desc">Early & Late Blight, Leaf Spot పై సిస్టమిక్ + ట్రాన్స్‌లామినార్ నియంత్రణ ఇస్తుంది.</td>
-                            <td><span class="dose">25 ml</span></td>
-                            <td>₹1,100 – ₹1,300</td>
-                        </tr>
-                        <tr>
                             <td><span class="badge high">High</span></td>
                             <td><strong>BASF Zampro</strong><br>Ametoctradin 27% + Dimethomorph 20.27% SC</td>
                             <td class="desc">Late Blight మరియు Downy Mildew పై బలమైన నివారణ మరియు తక్కువ PHI కలిగి ఉంటుంది.</td>
                             <td><span class="dose">40 – 50 ml</span></td>
                             <td>₹1,400 – ₹1,800</td>
                         </tr>
-                        <tr>
-                            <td><span class="badge high">High</span></td>
-                            <td><strong>BASF Merivon</strong><br>Fluxapyroxad + Pyraclostrobin SC</td>
-                            <td class="desc">Early Blight మరియు Septoria Leaf Spot పై దీర్ఘకాలిక రక్షణ మరియు మొక్క ఆరోగ్యానికి తోడ్పడుతుంది.</td>
-                            <td><span class="dose">20 – 25 ml</span></td>
-                            <td>₹1,500 – ₹1,900</td>
-                        </tr>
                     </tbody>
                 </table>
             </div>
             <div class="note">
-                <strong>🔄 Rotation Tip:</strong> ఒకే ఫంగిసైడ్ గ్రూపును వరుసగా కొట్టకండి; గాలి ప్రసరణ కోసం దట్టమైన కొమ్మలు, నేలకు తగిలే ఆకులు శుభ్రంగా ఉంచండి.
+                <strong>⚠️ గమనిక:</strong> కాయలపై వచ్చే Bacterial Spot ఫంగస్ కాదు; దానికి కాపర్ ఆధారిత మందులు (Copper Oxychloride వంటివి) మరియు పొలంలో తేమ నియంత్రణ అవసరం.
             </div>
         </div>
+
     </div>
 
 </div>
@@ -795,6 +887,7 @@
         document.getElementById('btn-main-pesticides').classList.toggle('active', isPest);
         document.getElementById('btn-main-fungicides').classList.toggle('active', !isPest);
         document.getElementById('pesticide-subnav').classList.toggle('hidden', !isPest);
+        document.getElementById('fungicide-subnav').classList.toggle('hidden', isPest);
         document.getElementById('section-pesticides').classList.toggle('active', isPest);
         document.getElementById('section-fungicides').classList.toggle('active', !isPest);
     }
@@ -803,7 +896,18 @@
         document.querySelectorAll('.pest-subpanel').forEach(el => {
             el.style.display = 'none';
         });
-        document.querySelectorAll('.sub-btn').forEach(btn => {
+        document.querySelectorAll('#pesticide-subnav .sub-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        document.getElementById(id).style.display = 'block';
+        event.currentTarget.classList.add('active');
+    }
+
+    function switchFungSub(event, id) {
+        document.querySelectorAll('.fung-subpanel').forEach(el => {
+            el.style.display = 'none';
+        });
+        document.querySelectorAll('#fungicide-subnav .sub-btn').forEach(btn => {
             btn.classList.remove('active');
         });
         document.getElementById(id).style.display = 'block';
