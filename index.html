@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>టమాటా సాగు గైడ్ - రసం పీల్చే పురుగుల నివారణ</title>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --secondary: #e8f5e9;
+            --accent: #d84315;
+            --bg: #f4f6f8;
+            --card-bg: #ffffff;
+            --text: #212121;
+            --muted: #555555;
+            --border: #e0e0e0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 24px 16px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 14px 18px;
+            border: none;
+            background: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background-color: #f1f8e9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 16px 40px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .alert-box {
+            background-color: #fff3e0;
+            border-left: 4px solid #ef6c00;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 0.92rem;
+        }
+
+        .tip-box {
+            background-color: var(--secondary);
+            border-left: 4px solid var(--primary);
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 0.92rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-low { background: #e3f2fd; color: #1565c0; }
+        .badge-mid { background: #fff3e0; color: #e65100; }
+        .badge-high { background: #ffebee; color: #c62828; }
+        .badge-group { background: #ede7f6; color: #4527a0; }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: var(--secondary);
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        tr:hover {
+            background-color: #fafafa;
+        }
+
+        footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 0.85rem;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            background: white;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🍅 టమాటా పురుగుమందుల గైడ్</h1>
+    <p>పురుగుమందుల రకాలు & రసం పీల్చే పురుగుల (Sucking Pests) నివారణ ప్లాన్ (25L ట్యాంక్ లెక్కన)</p>
+</header>
+
+<nav class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('pest-types')">🐛 పురుగుమందుల రకాలు</button>
+    <button class="tab-btn" onclick="showTab('new-gen')">🚀 న్యూ జనరేషన్ (Sucking Pests)</button>
+    <button class="tab-btn" onclick="showTab('old-gen')">💰 ఓల్డ్ జనరేషన్ (Sucking Pests)</button>
+</nav>
+
+<div class="container">
+
+    <!-- SECTION 1: PESTICIDE TYPES -->
+    <div id="pest-types" class="section active">
+        <div class="card">
+            <h2>పురుగు రకాన్ని బట్టి మందుల విభజన (Target Pests)</h2>
+            <ul>
+                <li><strong>1. రసం పీల్చే పురుగులు (Sucking Pests):</strong> తెల్లదోమ (Whitefly), తామర పురుగులు (Thrips), పేనుబంక (Aphids), పచ్చదోమ (Jassids). ఇవి ఆకుముడత వైరస్‌ను వ్యాపింపజేస్తాయి.</li>
+                <li><strong>2. కాయతొలుచు & ఆకుతినే పురుగులు (Fruit Borer / Larvicides):</strong> కాయలకు రంధ్రాలు చేసే పచ్చపురుగు (Helicoverpa), లద్దెపురుగు (Spodoptera).</li>
+                <li><strong>3. ఆకుతొలుచు పురుగులు (Leaf Miner / Tuta):</strong> ఆకు పొరల మధ్య పాము లాంటి చారలు చేసే పురుగు. వీటికి <em>Translaminar</em> మందులు కావాలి.</li>
+                <li><strong>4. నల్లి మందులు (Miticides / Acaricides):</strong> ఎర్ర నల్లి, పసుపు నల్లి. సాధారణ పురుగుమందులు వీటిపై పనిచేయవు.</li>
+                <li><strong>5. నులిపురుగుల మందులు (Nematicides):</strong> వేర్లకు బుడిపెలు కలిగించే మట్టిలోని నులిపురుగులు (డ్రిప్ ద్వారా వదులుతారు).</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>మందు పనిచేసే విధానం (Mode of Action)</h2>
+            <ul>
+                <li><strong>Contact (స్పర్శ ద్వారా):</strong> మందు నేరుగా పురుగు శరీరంపై పడినప్పుడే చనిపోతుంది.</li>
+                <li><strong>Systemic (అంతర్వాహిక):</strong> మొక్క రసంలో కలిసి, ఆ రసం పీల్చిన పురుగులను చంపుతుంది.</li>
+                <li><strong>Translaminar:</strong> ఆకు పైభాగంలో కొడితే అడుగు భాగానికి చొచ్చుకుపోయి అక్కడ దాక్కున్న పురుగులను చంపుతుంది.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SECTION 2: NEW GENERATION SUCKING PESTS -->
+    <div id="new-gen" class="section">
+        <div class="card">
+            <h2>🚀 న్యూ జనరేషన్ మందులు (Low నుండి High Cost)</h2>
+            <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 10px;">
+                పాత మందులకు రెసిస్టెన్స్ వచ్చిన మొండి తెల్లదోమ, తామర పురుగులు మరియు ఆకుముడత వైరస్ నియంత్రణకు లేటెస్ట్ టెక్నికల్స్:
+            </p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>స్థాయి</th>
+                            <th>బ్రాండ్ పేరు</th>
+                            <th>టెక్నికల్ & IRAC గ్రూప్</th>
+                            <th>ప్రధాన పురుగులు</th>
+                            <th>25L ట్యాంక్ డోస్</th>
+                            <th>ఎకరా ఖర్చు (అంచనా)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge badge-low">Low-End</span></td>
+                            <td><strong>UPL Ulala</strong> / Hana</td>
+                            <td>Flonicamid 50% WG <br><span class="badge badge-group">Group 29</span></td>
+                            <td>తెల్లదోమ, పేనుబంక, పచ్చదోమ</td>
+                            <td>10 గ్రాములు</td>
+                            <td>₹750 – ₹900</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-low">Low-End</span></td>
+                            <td><strong>PI Keefun</strong></td>
+                            <td>Tolfenpyrad 15% EC <br><span class="badge badge-group">Group 21A</span></td>
+                            <td>తామర పురుగులు (Thrips), పేనుబంక</td>
+                            <td>50 ml</td>
+                            <td>₹850 – ₹1,000</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-mid">Mid-Range</span></td>
+                            <td><strong>Bayer Sivanto Prime</strong></td>
+                            <td>Flupyradifurone 17.09% SL <br><span class="badge badge-group">Group 4D</span></td>
+                            <td>తెల్లదోమ, పేనుబంక (15 ని||ల్లో యాక్షన్)</td>
+                            <td>50 ml</td>
+                            <td>₹1,200 – ₹1,400</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-mid">Mid-Range</span></td>
+                            <td><strong>Sumi-Prempt</strong></td>
+                            <td>Pyriproxyfen 5% + Diafenthiuron 25% SE</td>
+                            <td>తెల్లదోమ (పెద్దవి + గుడ్లు) & నల్లి</td>
+                            <td>50 ml</td>
+                            <td>₹1,200 – ₹1,400</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-high">High-End</span></td>
+                            <td><strong>BASF Efficon</strong></td>
+                            <td>Dimpropyridaz 120 g/L SL <br><span class="badge badge-group">Group 36</span></td>
+                            <td>తెల్లదోమ, పేనుబంక (వైరస్ నివారణ)</td>
+                            <td>35 – 45 ml</td>
+                            <td>₹1,550 – ₹2,000</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-high">High-End</span></td>
+                            <td><strong>BASF Sefina</strong></td>
+                            <td>Afidopyropen 50 g/L DC <br><span class="badge badge-group">Group 9D</span></td>
+                            <td>తెల్లదోమ, పచ్చదోమ, పేనుబంక</td>
+                            <td>50 ml</td>
+                            <td>₹1,800 – ₹1,900</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-high">High-End</span></td>
+                            <td><strong>Bayer Movento</strong></td>
+                            <td>Spirotetramat 15.31% OD <br><span class="badge badge-group">Group 23</span></td>
+                            <td>పేనుబంక, తెల్లదోమ (Two-way systemic)</td>
+                            <td>30 – 35 ml</td>
+                            <td>₹1,700 – ₹2,000</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-high">High-End</span></td>
+                            <td><strong>Syngenta Simodis</strong></td>
+                            <td>Isocycloseram 9.2% DC <br><span class="badge badge-group">Group 30</span></td>
+                            <td>మొండి తామర పురుగులు, నల్లి, లీఫ్ మైనర్</td>
+                            <td>35 – 40 ml</td>
+                            <td>₹2,100 – ₹2,500</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-high">High-End</span></td>
+                            <td><strong>FMC Benevia</strong></td>
+                            <td>Cyantraniliprole 10.26% OD <br><span class="badge badge-group">Group 28</span></td>
+                            <td>తెల్లదోమ + తామర + ఆకు/కాయతొలుచు</td>
+                            <td>45 ml</td>
+                            <td>₹2,200 – ₹2,400</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tip-box">
+                <strong>🔄 రొటేషన్ పద్ధతి:</strong> ఒకే IRAC గ్రూప్ మందును వరుసగా రెండుసార్లు కొట్టకండి. ఉదాహరణకు: Sivanto Prime (4D) తర్వాత Simodis (30) లేదా Efficon (36) మార్చి కొట్టాలి.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: OLD GENERATION SUCKING PESTS -->
+    <div id="old-gen" class="section">
+        <div class="card">
+            <h2>💰 ఓల్డ్ జనరేషన్ మందులు (తక్కువ ఖర్చు - ప్రారంభ దశకు)</h2>
+            <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 10px;">
+                నాటిన 15–25 రోజుల మధ్యలో పురుగు తక్కువగా ఉన్నప్పుడు బడ్జెట్‌లో వాడుకోవడానికి అనువైన మందులు:
+            </p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>స్థాయి</th>
+                            <th>టెక్నికల్ పేరు</th>
+                            <th>ప్రముఖ బ్రాండ్స్</th>
+                            <th>ప్రధాన పురుగులు</th>
+                            <th>25L ట్యాంక్ డోస్</th>
+                            <th>ఎకరా ఖర్చు (అంచనా)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge badge-low">Very Low</span></td>
+                            <td><strong>Acetamiprid 20% SP</strong></td>
+                            <td>Pride / Sharp / Dhanpreet</td>
+                            <td>తెల్లదోమ, పేనుబంక</td>
+                            <td>15 – 20 గ్రాములు</td>
+                            <td>₹150 – ₹200</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-low">Very Low</span></td>
+                            <td><strong>Imidacloprid 17.8% SL</strong></td>
+                            <td>Confidor / Tatamida</td>
+                            <td>పేనుబంక, పచ్చదోమ</td>
+                            <td>12 – 15 ml</td>
+                            <td>₹150 – ₹250</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-low">Low</span></td>
+                            <td><strong>Dimethoate 30% EC</strong></td>
+                            <td>Tafgor / Rogor</td>
+                            <td>పేనుబంక, తామర పురుగులు</td>
+                            <td>50 ml</td>
+                            <td>₹180 – ₹220</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-low">Low</span></td>
+                            <td><strong>Acephate 75% SP</strong></td>
+                            <td>Lancer / Starthene</td>
+                            <td>పేనుబంక, పచ్చదోమ</td>
+                            <td>40 – 50 గ్రాములు</td>
+                            <td>₹200 – ₹250</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-mid">Low-Mid</span></td>
+                            <td><strong>Thiamethoxam 25% WG</strong></td>
+                            <td>Actara / Anant</td>
+                            <td>తెల్లదోమ, పచ్చదోమ</td>
+                            <td>10 – 12 గ్రాములు</td>
+                            <td>₹200 – ₹300</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-mid">Mid</span></td>
+                            <td><strong>Dinotefuran 20% SG</strong></td>
+                            <td>Osheen / Token</td>
+                            <td>తెల్లదోమ, పచ్చదోమ</td>
+                            <td>12 – 15 గ్రాములు</td>
+                            <td>₹350 – ₹450</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-mid">Mid</span></td>
+                            <td><strong>Carbosulfan 25% EC</strong></td>
+                            <td>Marshal</td>
+                            <td>తామర పురుగులు, పేనుబంక</td>
+                            <td>50 ml</td>
+                            <td>₹400 – ₹500</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="alert-box">
+                <strong>⚠️ గమనిక:</strong> Tafgor, Lancer, Marshal వంటి పాత మందులు ఎక్కువగా కొడితే మిత్రపురుగులు చనిపోయి తర్వాత ఎర్ర నల్లి (Mites) పెరిగే అవకాశం ఉంటుంది. పురుగు ఉధృతి ఎక్కువగా ఉంటే న్యూ జనరేషన్ మందులకు మారండి.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>టమాటా పంట యాజమాన్యం • ఆకుల అడుగు భాగం తడిచేలా పిచికారీ చేయండి • ఎకరానికి 15-20 పసుపు & నీలి జిగురు అట్టలు వాడండి</p>
+</footer>
+
+<script>
+    function showTab(tabId) {
+        document.querySelectorAll('.section').forEach(sec => {
+            sec.classList.remove('active');
+        });
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
